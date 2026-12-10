@@ -1,0 +1,62 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+
+# ESP-IDF
+sdkconfig
+sdkconfig.old
+sdkconfig.defaults
+components/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+*.csv
+*.png
+*.jpg
+
+# Output files
+output/
+logs/
+*.log
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Data files from simulations
+*.csv
+results/
+
+# Reproducible Wokwi experiment evidence
+!examples/wokwi_scheduler/wokwi_serial.log
+!examples/wokwi_scheduler/summary.csv
+!presentation/images/experiments/01_wokwi_scheduler_metrics.png
+!examples/wokwi_priority_inversion/wokwi_serial.log
+!examples/wokwi_priority_inversion/summary.csv
+!presentation/images/experiments/02_priority_inheritance.png
+!presentation/images/experiments/03_priority_inversion_timeline.png
+
+# ESP-IDF project configuration templates
+!examples/example1_naive/sdkconfig.defaults
+!examples/example2_optimized/sdkconfig.defaults
+!examples/example3_sync/sdkconfig.defaults

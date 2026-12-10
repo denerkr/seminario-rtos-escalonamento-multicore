@@ -1,0 +1,32 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,cs0_drv:0x00,cs1_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+META,platform,Wokwi ESP32 DevKit v1
+META,arduino_esp32,3.3.12
+META,esp_idf,5.5.5
+DATA,mode,repeat,low_lock_us,low_unlock_us,medium_start_us,medium_finish_us,high_attempt_us,high_acquired_us,high_wait_us,low_hold_us
+DATA,mutex,0,497839,545584,502019,701080,509019,545623,36604,47745
+SUMMARY,mutex,0,high_wait_us,36604,low_hold_us,47745,medium_wall_us,199061
+DATA,binary,0,715892,919501,720019,882840,727019,919538,192519,203609
+SUMMARY,binary,0,high_wait_us,192519,low_hold_us,203609,medium_wall_us,162821
+DATA,binary,1,934338,1138053,939019,1101840,946019,1138069,192050,203715
+SUMMARY,binary,1,high_wait_us,192050,low_hold_us,203715,medium_wall_us,162821
+DATA,mutex,1,1153061,1200912,1158019,1356518,1165019,1200951,35932,47851
+SUMMARY,mutex,1,high_wait_us,35932,low_hold_us,47851,medium_wall_us,198499
+DATA,mutex,2,1371341,1419085,1376019,1574687,1383019,1419124,36105,47744
+SUMMARY,mutex,2,high_wait_us,36105,low_hold_us,47744,medium_wall_us,198668
+DATA,binary,2,1589603,1793212,1594019,1756840,1601019,1793250,192231,203609
+SUMMARY,binary,2,high_wait_us,192231,low_hold_us,203609,medium_wall_us,162821
+DATA,binary,3,1808311,2012036,1813019,1975840,1820019,2012059,192040,203725
+SUMMARY,binary,3,high_wait_us,192040,low_hold_us,203725,medium_wall_us,162821
+DATA,mutex,3,2027062,2074914,2032019,2230526,2039019,2074953,35934,47852
+SUMMARY,mutex,3,high_wait_us,35934,low_hold_us,47852,medium_wall_us,198507
+END,complete

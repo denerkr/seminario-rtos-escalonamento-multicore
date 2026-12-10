@@ -1,0 +1,7 @@
+placement,task,samples,mean_start_lateness_ticks,period_error_sd_ticks,mean_abs_period_error_ticks,p95_elapsed_us,max_elapsed_us,deadline_misses,cores_observed
+pinned,comms,24,0,0.0,0,7665,7665,0,1
+pinned,control,24,0,0.0,0,2438,2438,0,0
+pinned,sensor,24,0.08,0.44,0.18,5945,5945,0,1
+unpinned,comms,24,0,0.0,0,4748,4748,0,0|1
+unpinned,control,24,0,0.0,0,2392,2392,0,0|1
+unpinned,sensor,24,0,0.0,0,3505,3505,0,0|1

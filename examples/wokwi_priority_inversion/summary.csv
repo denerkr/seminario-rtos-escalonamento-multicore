@@ -1,0 +1,9 @@
+mode,repeat,high_wait_us,low_hold_us,medium_wall_us,platform,arduino_esp32,esp_idf
+mutex,0,36604,47745,199061,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+binary,0,192519,203609,162821,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+binary,1,192050,203715,162821,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+mutex,1,35932,47851,198499,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+mutex,2,36105,47744,198668,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+binary,2,192231,203609,162821,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+binary,3,192040,203725,162821,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
+mutex,3,35934,47852,198507,Wokwi ESP32 DevKit v1,3.3.12,5.5.5
