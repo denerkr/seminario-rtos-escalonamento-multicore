@@ -10,17 +10,23 @@ projeto antes de descrever ou reproduzir um resultado. Não copie opções de
 versão.
 
 No ESP-IDF, a opção `CONFIG_FREERTOS_UNICORE` controla a execução em um ou
-múltiplos cores nos alvos compatíveis. O escalonador SMP do ESP-IDF não deve
-ser simplificado como necessariamente uma única fila global: seleção de
-tarefas, prioridades e afinidade são detalhes da implementação/versionamento.
+múltiplos cores nos alvos compatíveis. No ESP-IDF 5.5.5 para ESP32, o FreeRTOS
+SMP é preemptivo, usa prioridades fixas e time slicing. Cada core seleciona a
+tarefa pronta de maior prioridade compatível com sua afinidade que não esteja
+executando no outro core. Portanto, as duas tarefas de maior prioridade do
+sistema não necessariamente executam simultaneamente: afinidade pode fazer
+uma tarefa de prioridade menor, elegível no outro core, executar enquanto
+outra aguarda. Confira a documentação da versão e a configuração do projeto.
 
 ## 2. Criação e afinidade de tarefas
 
 `xTaskCreate` cria uma tarefa sem especificar diretamente um core na API
 FreeRTOS genérica. APIs específicas de plataforma, como
 `xTaskCreatePinnedToCore`, permitem informar a afinidade. A interpretação de
-`tskNO_AFFINITY` e o comportamento da criação sem afinidade devem ser
-confirmados para o framework e a versão usados.
+`tskNO_AFFINITY` e o comportamento da criação sem afinidade dependem da
+plataforma. No ESP-IDF 5.5.5, `xTaskCreate` equivale a criar a tarefa com
+`tskNO_AFFINITY`; ela pode executar em qualquer core compatível, mas isso não
+garante migração nem balanceamento de carga.
 
 ```c
 TaskHandle_t task = NULL;
@@ -72,5 +78,5 @@ porta ESP32 escolhida.
 ## Referências de API
 
 - FreeRTOS Kernel: <https://www.freertos.org/Documentation/RTOS_book.html>
-- ESP-IDF FreeRTOS: <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html>
+- ESP-IDF FreeRTOS 5.5.5: <https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32/api-reference/system/freertos_idf.html>
 - Experimento deste repositório: `examples/wokwi_scheduler/README.md`

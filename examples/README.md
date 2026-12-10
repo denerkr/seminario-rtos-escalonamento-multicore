@@ -26,8 +26,12 @@ Repita para `example2_optimized` e `example3_sync`. Os binarios ficam em
 - `example2_optimized`: mostra placement com afinidade e acesso a dado
   protegido por mutex; pinning não é garantia de melhor desempenho.
 - `example3_sync`: fila, sinalização, mutex e uma seção `portMUX` específica
-  do ESP32. O logging ocorre fora da seção crítica.
+  do ESP32. O logging ocorre fora da seção crítica; se o mutex expira, o item
+  é recolocado no início da fila e só é confirmado após a atualização protegida.
 
 Confira APIs e configuração para a versão do ESP-IDF usada. Os experimentos
 de tempo reproduzíveis do seminário estão nos projetos Wokwi
 `wokwi_scheduler/` e `wokwi_priority_inversion/`, e não nestes exemplos C.
+A compilação documentada no checklist usou ESP-IDF 6.1.1; essa versão não deve
+ser confundida com a captura de inversão no Wokwi (ESP-IDF 5.5.5) nem com a
+captura antiga de placement, cujas versões não foram registradas.

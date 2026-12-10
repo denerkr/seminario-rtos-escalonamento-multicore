@@ -32,6 +32,17 @@ e da implementação do RTOS. A soma de utilizações abaixo de `m` para `m`
 cores é necessária em cenários comuns, mas não suficiente para provar que uma
 atribuição ou escalonador atende todos os deadlines.
 
+### Exemplo de atribuição em dois cores
+
+Considere duas tarefas independentes com deadlines iguais aos períodos e
+utilização `U_1 = U_2 = 0,6`. A utilização agregada é `1,2`, abaixo da
+capacidade idealizada de dois processadores (`m = 2`). Se ambas forem
+particionadas no mesmo core, sua utilização local será `1,2`, acima da
+capacidade daquele core, enquanto o outro fica ocioso. Se cada tarefa for
+atribuída a um core, cada partição terá utilização `0,6` e, nesse modelo
+simples de uma tarefa por core, atenderá seu deadline. O exemplo ilustra o
+efeito da atribuição, não o *Dhall effect*.
+
 Para uma partição de um único processador com prioridades fixas, uma análise
 clássica de tempo de resposta usa
 
@@ -71,8 +82,9 @@ ilustrativas, não medições do Wokwi nem WCETs certificados para um ESP32.
 Dhall e Liu (1978) analisaram escalonamento de tarefas de tempo real em
 multiprocessadores e estabeleceram limites pessimistas para certas políticas
 de prioridade fixa. O resultado é conhecido na literatura como *Dhall effect*:
-em algumas condições, a garantia baseada apenas em utilização pode ser muito
-baixa quando há tarefas de alta utilização. Isso não significa que uma tarefa
+em algumas condições, limites de utilização garantidos podem ser muito
+pessimistas quando há tarefas de alta utilização. É um resultado analítico
+distinto do exemplo de particionamento acima; não significa que uma tarefa
 específica necessariamente perde o prazo ao aumentar a frequência do
 processador, nem demonstra contenção de memória/cache como causa.
 

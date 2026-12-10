@@ -34,6 +34,12 @@ physical ESP32 cache or bus behavior.
      --plot presentation\images\experiments\01_wokwi_scheduler_metrics.png
    ```
 
+The two `repeat` values emitted by one simulation are paired workload phases,
+not independent simulator runs. For independent replications, restart the
+complete simulation and save each full capture under a distinct filename.
+Analyze each capture separately and compare run-level summaries; do not
+concatenate logs or treat periodic samples from one run as independent trials.
+
 The output is derived from the run log. Missing or malformed records cause an
 explicit error; the analysis does not manufacture replacement samples. Keep
 the raw log, generated CSV, and chart together when publishing results. If the
@@ -42,9 +48,11 @@ as a substitute for measured output.
 
 ## Results in the committed capture
 
-The validated capture contains 144 timing records (24 samples per task and
-placement). All six task/placement summaries report zero deadline misses at
-tick resolution. The unpinned samples were observed on both cores for each
+The validated capture contains 144 timing records: 12 periodic samples per
+task and placement in each of two runs. These are serial observations within
+two executions, not 24 independent replications per task and placement. All
+six task/placement summaries report zero deadline misses at tick resolution.
+The unpinned samples were observed on both cores for each
 task; pinned control, sensor, and communications samples were observed on
 cores 0, 1, and 1 respectively. This confirms placement behavior for these
 samples, not that no migration occurred between observations.

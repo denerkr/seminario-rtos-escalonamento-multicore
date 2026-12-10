@@ -57,17 +57,25 @@ static void consumer_task(void *parameter)
             continue;
         }
 
-        ESP_LOGI(TAG, "Consumed %d", received_data);
-
         if (xSemaphoreTake(data_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
             protected_counter += received_data;
-            xSemaphoreGive(data_mutex);
+            if (xSemaphoreGive(data_mutex) != pdTRUE) {
+                ESP_LOGE(TAG, "Failed to release data mutex");
+                abort();
+            }
         } else {
-            ESP_LOGW(TAG, "Timed out waiting for data mutex");
+            ESP_LOGW(TAG, "Mutex timeout; retrying item %d", received_data);
+            if (xQueueSendToFront(data_queue, &received_data, 0) != pdTRUE) {
+                ESP_LOGE(TAG, "Failed to requeue item after mutex timeout");
+                abort();
+            }
+            continue;
         }
 
+        ESP_LOGI(TAG, "Consumed %d", received_data);
         if (xSemaphoreGive(acknowledgement) != pdTRUE) {
             ESP_LOGE(TAG, "Failed to acknowledge consumed item");
+            abort();
         }
     }
 }
